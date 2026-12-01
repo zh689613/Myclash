@@ -44,7 +44,7 @@ Anchor_AU: &Anchor_AU '^(?i)(?=.*(澳洲|澳大利亚|悉尼|墨尔本|布里斯
 proxy-providers:
    
   Airport1:
-    url: "https://stymei.445569.xyz/"
+    url: "https://sub.danhu.dpdns.org/paste/TG@FProxies261128YdUIGdC/clash"
     type: http
     interval: 3600
     path: ./proxy_providers/Airport1.yaml
@@ -56,7 +56,19 @@ proxy-providers:
     override:
       udp: true
       additional-prefix: 'A |' 
-
+  Airport2:
+    url: "https://stymei.445569.xyz/"
+    type: http
+    interval: 3600
+    path: ./proxy_providers/Airport2.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+      proxy: DIRECT
+    override:
+      udp: true
+      additional-prefix: 'B |'
 
 
 
