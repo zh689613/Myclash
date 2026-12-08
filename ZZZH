@@ -97,7 +97,7 @@ proxy-providers:
       proxy: DIRECT
     override:
       udp: true
-      additional-prefix: 'E |' 
+      additional-prefix: 'D |' 
   Airport5:
     url: "https://raw.githubusercontent.com/zzzzz311/my-clash-config/refs/heads/main/liqun"
     type: http
@@ -110,7 +110,7 @@ proxy-providers:
       proxy: DIRECT
     override:
       udp: true
-      additional-prefix: 'F |'           #自己仓库
+      additional-prefix: 'E |'           #自己仓库
   Airport6:
     url: "https://my.sskw.me/s/2dd0b1903ec5953ca28d17c74b09c4a9"
     type: http
@@ -123,7 +123,7 @@ proxy-providers:
       proxy: DIRECT
     override:
       udp: true
-      additional-prefix: 'G |' 
+      additional-prefix: 'F |' 
 
 
 
