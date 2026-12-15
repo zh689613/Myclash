@@ -7,8 +7,8 @@
 # ══ 订阅锚点 ══
 #Anchor_PR: &Anchor_PR {type: http, interval: 86400, proxy: DIRECT, health-check: {enable: true, url: 'https://www.g.cn/generate_204', interval: 300}, filter: "^(?!.*(到期|过期|剩余|网址|官网|邮箱|订阅|套餐|流量|说明|重置)).*$"}
 Anchor_OB: &Anchor_OB {type: select, proxies: ["🚀节点选择","♻️自动选择","🏡家宽","⚖️负载均衡", "🇯🇵 日本自动", "🇰🇷 韩国自动", "🇸🇬 新加坡自动", "🇺🇸 美国自动", "🇪🇺 欧洲自动","🇹🇭 泰国自动","🇮🇩 印度尼西亚自动","🇻🇳 越南自动","🇮🇳 印度自动","🇲🇾 马来西亚自动","🇦🇺 澳大利亚自动","🇵🇭 菲律宾自动","🇹🇷 土耳其自动", DIRECT, REJECT]}
-Anchor_LD: &Anchor_LD {type: select, proxies: ["🎯直连","🚀节点选择"]}
-Anchor_OP: &Anchor_OP {type: select, proxies: ["🚀节点选择"]}
+
+
 
 # 广告拦截策略模板
 Anchor_ADV: &Anchor_ADV {type: select, proxies: [REJECT, DIRECT,"🚀节点选择"]}
@@ -61,19 +61,7 @@ proxy-providers:
     override:
       udp: true
       additional-prefix: 'A |'
-  Airport2:
-    url: "https://sub.maflya.com/?target=clash"
-    type: http
-    interval: 3600
-    path: ./proxy_providers/Airport2.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-      proxy: DIRECT
-    override:
-      udp: true
-      additional-prefix: 'B |'
+
   Airport3:
     url: "https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/meta.yaml"
     type: http
@@ -140,7 +128,7 @@ proxy-providers:
       udp: true
       additional-prefix: 'G |'           #自己仓库
   Airport8:
-    url: "https://new.xinghang.vip/s/1012664b55fc9183cee4839831b57b92"
+    url: "https://shz.al/ZmjF"
     type: http
     interval: 3600
     path: ./proxy_providers/Airport8.yaml
@@ -355,8 +343,8 @@ proxy-groups:
   - {name: "🎮游戏平台",   <<: *Anchor_OB, icon:  'https://raw.githubusercontent.com/sunfing/iNg/main/Icons/GeneralIcons/Game.png'} 
   - {name: "✈️Telegram",   <<: *Anchor_OB, icon:   'https://raw.githubusercontent.com/sunfing/iNg/main/Icons/GeneralIcons/Telegram.png'}    
   - {name: "🪐Google服务",   <<: *Anchor_OB, icon:  'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google/default.svg'} 
-  - {name:  "🍎苹果服务",   <<: *Anchor_LD, icon:  'https://cdn.jsdelivr.net/gh/Koolson/Qure/IconSet/Color/Apple.png'} 
-  - {name:  "🌀微软服务",   <<: *Anchor_LD, icon:  'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png'}   
+  - {name:  "🍎苹果服务",   <<: *Anchor_OB, icon:  'https://cdn.jsdelivr.net/gh/Koolson/Qure/IconSet/Color/Apple.png'} 
+  - {name:  "🌀微软服务",   <<: *Anchor_OB, icon:  'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png'}   
   - {name:  "🐬国外网站",   <<: *Anchor_OB, icon:  'https://pub-8feead0908f649a8b94397f152fb9cba.r2.dev/github.png'} 
   - {name:  "🧑‍💻货币",   <<: *Anchor_OB, icon:  'https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Cryptocurrency_3.png'} 
   - {name:  "💶金融支付",   <<: *Anchor_OB, icon:  'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/paypal/default.svg'} 
@@ -656,14 +644,17 @@ rules:
   - RULE-SET,Alibaba,🧬阿里腾讯
   - RULE-SET,Tencent,🧬阿里腾讯
   - RULE-SET,WeChat,🧬阿里腾讯
+  - RULE-SET,WeChat_ip,🧬阿里腾讯,no-resolve
 # --- 通用代理/国内直连兜底 --- # (以下规则用于兜底：非中国网站走代理，中国大陆网站和 IP 走直连)
   - RULE-SET,private,🎯直连              # 局域网域名直连 (路由后台/NAS)
   - RULE-SET,private_ip,🎯直连,no-resolve
+  - RULE-SET,ChinaMedia,🎯直连
+  - RULE-SET,ChinaMedia_ip,🎯直连,no-resolve 
   - RULE-SET,GamesCN,🎯直连            # 国区游戏平台直连
   - RULE-SET,category-games@cn,🎯直连
   - RULE-SET,Bank-CN,🎯直连               # 银行客户端
   - RULE-SET,category-bank-cn,🎯直连
-  - RULE-SET,steam@cn,🎯直连           #  steam中国
+  - RULE-SET,steamcn,🎯直连           #  steam中国
   - RULE-SET,taptap,🎯直连           # TapTap（国内版）
   - RULE-SET,XboxCN,🎯直连          # Xbox 下载
   - RULE-SET,Accelerator,🎯直连    # 游戏加速器官网直连
@@ -752,7 +743,7 @@ rule-providers:
     type: http
     behavior: domain
     format: mrs
-    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/tiktok.mrs'
+    url: 'https://magicrule.pages.dev/data/_shared/artifacts/TikTok_domain-mrs_48fd44c890a0784e.mrs'
     path: ./ruleset/meta-tiktok.mrs
     interval: 85753
   Twitter:
@@ -1036,7 +1027,7 @@ rule-providers:
     type: http
     behavior: domain
     format: mrs
-    url: 'https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs'
+    url: 'https://magicrule.pages.dev/data/_shared/artifacts/GitHub_domain-mrs_e6c22fb59671e56e.mrs'
     path: ./ruleset/meta-github.mrs
     interval: 86383
   adobe:
@@ -1165,7 +1156,20 @@ rule-providers:
     interval: 85644 
   Alibaba: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/alibaba.mrs",path: ./ruleset/alibaba.mrs}
   Tencent: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/tencent.mrs",path: ./ruleset/tencent.mrs}
-  WeChat: {<<: *class-yaml, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/WeChat/WeChat_No_Resolve.yaml",path: ./ruleset/WeChat_No_Resolve.yaml}
+  WeChat:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://magicrule.pages.dev/data/_shared/artifacts/WeChat_domain-mrs_e4f0d5e2ea0d27de.mrs'
+    path: ./ruleset/WeChat.mrs
+    interval: 85644  
+  WeChat_ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: 'https://magicrule.pages.dev/data/_shared/artifacts/WeChat_ipcidr_33b1ab1405c6502c.yaml'
+    path: ./ruleset/WeChat_ip.mrs
+    interval: 85644   
   private: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs",path: ./ruleset/private.mrs}
   private_ip:
     type: http
@@ -1174,6 +1178,22 @@ rule-providers:
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/private.mrs'
     path: ./ruleset/private_ip.mrs
     interval: 85644 
+  ChinaMedia:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://magicrule.pages.dev/data/_shared/artifacts/ChinaMedia_domain-mrs_7becab6a3ca337ba.mrs'
+    path: ./ruleset/ChinaMedia.mrs
+    interval: 85644 
+  ChinaMedia_ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: 'https://magicrule.pages.dev/data/_shared/artifacts/ChinaMedia_ipcidr-mrs_e5a00ec31eaa1bd7.mrs'
+    path: ./ruleset/ChinaMedia_ip.mrs
+    interval: 85644   
+  
+  
   GamesCN: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games-cn.mrs",path:./ruleset/category-games-cn.mrs}
   category-games@cn:
     type: http
@@ -1184,12 +1204,12 @@ rule-providers:
     interval: 85644
   Bank-CN: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-bank-cn.mrs",path: ./ruleset/category-bank-cn.mrs}
   category-bank-cn: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-bank-cn.mrs",path: ./ruleset/category-bank-cn.mrs}
-  steam@cn:
+  steamcn:
     type: http
     behavior: domain
     format: mrs
-    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam@cn.mrs'
-    path: ./ruleset/steam@cn.mrs
+    url: 'https://magicrule.pages.dev/data/_shared/artifacts/SteamCN_domain-mrs_8ff2c288a1c1774c.mrs'
+    path: ./ruleset/SteamCN.mrs
     interval: 85644
   taptap: {<<: *mrs-domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/taptap.mrs",path: ./ruleset/geosite/taptap.mrs}
   XboxCN: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/xbox@cn.mrs",path: ./ruleset/xbox_cn.mrs }
