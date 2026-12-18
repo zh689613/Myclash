@@ -6,10 +6,10 @@
 
 # ══ 订阅锚点 ══
 #Anchor_PR: &Anchor_PR {type: http, interval: 86400, proxy: DIRECT, health-check: {enable: true, url: 'https://www.g.cn/generate_204', interval: 300}, filter: "^(?!.*(到期|过期|剩余|网址|官网|邮箱|订阅|套餐|流量|说明|重置)).*$"}
+Anchor_PG: &Anchor_PG {type: select, proxies: ["🎯直连"]}
 Anchor_OB: &Anchor_OB {type: select, proxies: ["🚀节点选择","♻️自动选择","🏡家宽","⚖️负载均衡", "🇯🇵 日本自动", "🇰🇷 韩国自动", "🇸🇬 新加坡自动", "🇺🇸 美国自动", "🇪🇺 欧洲自动","🇹🇭 泰国自动","🇮🇩 印度尼西亚自动","🇻🇳 越南自动","🇮🇳 印度自动","🇲🇾 马来西亚自动","🇦🇺 澳大利亚自动","🇵🇭 菲律宾自动","🇹🇷 土耳其自动", DIRECT, REJECT]}
-Anchor_LD: &Anchor_LD {type: select, proxies: ["🎯直连","🚀节点选择","♻️自动选择","🏡家宽","⚖️负载均衡", "🇯🇵 日本自动", "🇰🇷 韩国自动", "🇸🇬 新加坡自动", "🇺🇸 美国自动", "🇪🇺 欧洲自动","🇹🇭 泰国自动","🇮🇩 印度尼西亚自动","🇻🇳 越南自动","🇮🇳 印度自动","🇲🇾 马来西亚自动","🇦🇺 澳大利亚自动","🇵🇭 菲律宾自动","🇹🇷 土耳其自动" ]}
-Anchor_DR: &Anchor_DR {type: select, proxies: [DIRECT], hidden: false}
-
+Anchor_LD: &Anchor_LD {type: select, proxies: ["🎯直连"]}
+Anchor_DR: &Anchor_DR {type: select, proxies: [DIRECT], hidden: true}  #直连
 
 # 广告拦截策略模板
 Anchor_ADV: &Anchor_ADV {type: select, proxies: [REJECT, DIRECT,"🚀节点选择"]}
@@ -62,7 +62,19 @@ proxy-providers:
     override:
       udp: true
       additional-prefix: 'A |'
-
+  Airport2:
+    url: "https://sub.maflya.com/?target=clash"
+    type: http
+    interval: 3600
+    path: ./proxy_providers/Airport2.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+      proxy: DIRECT
+    override:
+      udp: true
+      additional-prefix: 'B |'
   Airport3:
     url: "https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/meta.yaml"
     type: http
@@ -129,7 +141,7 @@ proxy-providers:
       udp: true
       additional-prefix: 'G |'           #自己仓库
   Airport8:
-    url: "https://sunmiao4458.github.io/free-proxy-airport/clash.yaml"
+    url: "https://shz.al/ZmjF"
     type: http
     interval: 3600
     path: ./proxy_providers/Airport8.yaml
@@ -264,9 +276,12 @@ dns:
     - 'https://doh.pub/dns-query'
   
   # 用于解析下方 nameserver 中 DoH/DoT 的域名
-  default-nameserver: ["223.5.5.5", "119.29.29.29", "114.114.114.114", "180.76.76.76"]
-
-
+  # -------------------- 默认 DNS --------------------
+  # 用于解析 nameserver / fallback 本身的地址（必须是 IP 或国内可直连）
+  default-nameserver:
+    - 114.114.114.114      # 114 DNS
+    - 223.5.5.5            # 阿里 DNS
+    - 180.76.76.76         # 百度 DNS
 
 
   hosts:
@@ -278,25 +293,28 @@ dns:
 
  
   # 主 DNS 服务器列表（用于实际域名解析）
-  nameserver: *global-dns            #远端 DNS 服务器 (nameserver) —— 防泄露的核心
-                                    #   这里配置的服务器用于解析代理服务器的 IP 地址以及处理直连请求。为了防止 DNS 泄露，建议使用支持 DoH（DNS over HTTPS）或 DoT（DNS over TLS）的加密 DNS，或者使用各大公共 DNS：
-  
-  
-  
+  # 默认用于解析非国内域名
+  nameserver:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+
   
   
   
   
   
    # 节点域名解析服务器，仅用于解析代理节点的域名，不填则遵循 nameserver-policy、nameserver 和 fallback 的配置
-  proxy-server-nameserver: *cn-dns
+  # -------------------- 代理服务器自身 DNS --------------------
+  # 解析代理节点域名时使用
+  proxy-server-nameserver:
+    - 223.6.6.6            # 阿里 DNS 备用
+    - 1.12.12.12           # 腾讯 DNS
   
-  # 后备域名解析服务器，一般情况下使用境外 DNS，保证结果可信，配置 fallback 后默认启用 fallback-filter，geoip-code 为 cn
-  # 代理/国外域名专属 DNS（走代理加密查询，防污染）
-  fallback: 
-    - 'https://dns.google/dns-query'
-    - 'https://dns.cloudflare.com/dns-query'
-  
+  # -------------------- 回退 DNS --------------------
+  # 当主 DNS 返回污染结果时使用
+  fallback:
+    - https://dns.opendns.com/dns-query
+    - https://dns.quad9.net/dns-query
   
   #代理专属 DNS (fallback)
   #当域名匹配到某些规则时，强制使用国外的加密 DNS 进行解析，确保海外域名不走本地运营商 DNS，进一步防止污染和泄露：
@@ -312,11 +330,17 @@ dns:
   direct-nameserver-follow-policy: true
   
   
-  
+   # -------------------- 域名策略 --------------------
+  # 按域名强制指定使用的 DNS 服务器
   nameserver-policy:
-    "rule-set:private": *cn-dns
-    "rule-set:cn": *cn-dns
-
+    # 国内域名强制使用国内 DNS
+    "geosite:cn":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    # 非中国地理位置域名使用国外 DNS
+    "geosite:geolocation-!cn":
+      - https://cloudflare-dns.com/dns-query
+      - https://dns.google/dns-query
 
 
 
@@ -328,7 +352,7 @@ proxy-groups:
   - {name: "🚀节点选择", type: select, proxies: ["♻️自动选择","🏡家宽","⚖️负载均衡", "🇯🇵 日本自动", "🇰🇷 韩国自动", "🇸🇬 新加坡自动", "🇺🇸 美国自动", "🇪🇺 欧洲自动","🇹🇭 泰国自动","🇮🇩 印度尼西亚自动","🇻🇳 越南自动","🇮🇳 印度自动","🇲🇾 马来西亚自动","🇦🇺 澳大利亚自动","🇵🇭 菲律宾自动","🇹🇷 土耳其自动"], icon: 'https://raw.githubusercontent.com/sunfing/iNg/main/Icons/GeneralIcons/ClashMeta.png'}
   - {name: "♻️自动选择", <<: *Anchor_UT, filter: "^((?!(中国|直连|台湾|TW|回国|Ls|Tw|HK|香港|Hk|resi|home|isp|eyeball|user|dynamic|家宽|家庭宽带|家庭住宅|住宅宽带|broadband|住宅|家庭|宽带|拨号|利群公益)).)*$", icon: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/bastyon/default.svg'}
   - {name: "🏡家宽", <<: *Anchor_UT,exclude-type: 'direct|reject',empty-fallback: REJECT, filter: '(?i)^(?=.*(resi|home|isp|eyeball|user|dynamic|家宽|家庭宽带|家庭住宅|住宅宽带|broadband|住宅|家庭|宽带|拨号))((?!(机房|IDC|DataCenter|BGP|Cloud|Server|Azure|AWS|Google)).)*$', icon: 'https://raw.githubusercontent.com/sunfing/iNg/main/Icons/GeneralIcons/Fam.png'}
-  - { name: "⚖️负载均衡"  , <<: *base-loadbalance,  filter: "^((?!(中国|直连|台湾|TW|回国|Ls|Tw|HK|香港|Hk)).)*$",icon: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/battledotnet/default.svg'}
+  - {name: "⚖️负载均衡"  , <<: *base-loadbalance,  filter: "^((?!(中国|直连|台湾|TW|回国|Ls|Tw|HK|香港|Hk)).)*$",icon: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/battledotnet/default.svg'}
   - {name: "🎵Spotify",   <<: *Anchor_OB, icon: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/spotify/default.svg'} 
   - {name: "🎥Netflix",   <<: *Anchor_OB, icon:  'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png'} 
   - {name: "🎬YouTube",   <<: *Anchor_OB, icon:  'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/youtube/default.svg'} 
@@ -344,7 +368,7 @@ proxy-groups:
   - {name: "🎮游戏平台",   <<: *Anchor_OB, icon:  'https://raw.githubusercontent.com/sunfing/iNg/main/Icons/GeneralIcons/Game.png'} 
   - {name: "✈️Telegram",   <<: *Anchor_OB, icon:   'https://raw.githubusercontent.com/sunfing/iNg/main/Icons/GeneralIcons/Telegram.png'}    
   - {name: "🪐Google服务",   <<: *Anchor_OB, icon:  'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google/default.svg'} 
-  - {name:  "🍎苹果服务",   <<: *Anchor_LD, icon:  'https://cdn.jsdelivr.net/gh/Koolson/Qure/IconSet/Color/Apple.png'} 
+  - {name:  "🍎苹果服务",   <<: *Anchor_OB, icon:  'https://cdn.jsdelivr.net/gh/Koolson/Qure/IconSet/Color/Apple.png'} 
   - {name:  "🌀微软服务",   <<: *Anchor_OB, icon:  'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png'}   
   - {name:  "🐬国外网站",   <<: *Anchor_OB, icon:  'https://pub-8feead0908f649a8b94397f152fb9cba.r2.dev/github.png'} 
   - {name:  "🧑‍💻货币",   <<: *Anchor_OB, icon:  'https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Cryptocurrency_3.png'} 
@@ -356,7 +380,7 @@ proxy-groups:
   - name: "🛑 广告拦截"
     <<: *Anchor_ADV
     icon: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/airflow/default.svg'
-  - {name: "🎯直连", type: select, icon: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/safari/default.svg', proxies: ["DIRECT"]}
+  - {name: "🎯直连",      <<: *Anchor_DR, icon: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/safari/default.svg'}
   - {name: "🐟漏网之鱼", type: select, icon: 'https://raw.githubusercontent.com/Seven1echo/Yaml/main/icons/MATCH.png', proxies: ["🚀节点选择"]}
 
 
@@ -412,6 +436,7 @@ proxy-groups:
     # # filter: '(?i)^(?=.*(非洲|Africa|南非|South\s*Africa|埃及|Egypt|🇿🇦|🇪🇬))((?!(resi|isp|家宽)).)*$'
     # icon: 'https://raw.githubusercontent.com/Vbaethon/HOMOMIX/refs/heads/main/Icon/Color/Bytedance.png'
  
+# ※※※※※※※※※※※※※※※ 锚点区域 ※※※※※※※※※※※※※※※
 # ※※※※※※※※※※※※※※※ 锚点区域 ※※※※※※※※※※※※※※※
 rules:
   - DOMAIN,idm.api.io.mi.com,DIRECT    #米家物联网（IoT） 设备互联的核心 API 接口（IDM 通常指身份与设备管理）。如果这个走代理，你用手机开灯、控制扫地机器人或查看监控时，会产生明显的延迟甚至断连
