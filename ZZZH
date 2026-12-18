@@ -63,8 +63,9 @@ proxy-providers:
     override:
       udp: true
       additional-prefix: 'A |'
+
   Airport2:
-    url: "https://sub.maflya.com/?target=clash"
+    url: "https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/meta.yaml"
     type: http
     interval: 3600
     path: ./proxy_providers/Airport2.yaml
@@ -75,9 +76,9 @@ proxy-providers:
       proxy: DIRECT
     override:
       udp: true
-      additional-prefix: 'B |'
+      additional-prefix: 'B |'  
   Airport3:
-    url: "https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/meta.yaml"
+    url: "https://n8rqmwv3tlodu2jk.lancelot.indevs.in/c/?token=@liqunchannel-gp-qf83x5jwvkhmzedl"
     type: http
     interval: 3600
     path: ./proxy_providers/Airport3.yaml
@@ -88,9 +89,9 @@ proxy-providers:
       proxy: DIRECT
     override:
       udp: true
-      additional-prefix: 'C |'  
+      additional-prefix: 'C |'     #利
   Airport4:
-    url: "https://n8rqmwv3tlodu2jk.lancelot.indevs.in/c/?token=@liqunchannel-gp-qf83x5jwvkhmzedl"
+    url: "https://gh-proxy.org/https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"
     type: http
     interval: 3600
     path: ./proxy_providers/Airport4.yaml
@@ -101,9 +102,9 @@ proxy-providers:
       proxy: DIRECT
     override:
       udp: true
-      additional-prefix: 'D |'     #利
+      additional-prefix: 'D |'     
   Airport5:
-    url: "https://gh-proxy.org/https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"
+    url: "https://clashnode.github.io/uploads/2026/11/0-20261117.yaml"
     type: http
     interval: 3600
     path: ./proxy_providers/Airport5.yaml
@@ -114,9 +115,9 @@ proxy-providers:
       proxy: DIRECT
     override:
       udp: true
-      additional-prefix: 'E |'     
+      additional-prefix: 'E |' 
   Airport6:
-    url: "https://clashnode.github.io/uploads/2026/11/0-20261117.yaml"
+    url: "https://raw.githubusercontent.com/zzzzz311/my-clash-config/refs/heads/main/liqun"
     type: http
     interval: 3600
     path: ./proxy_providers/Airport6.yaml
@@ -127,9 +128,9 @@ proxy-providers:
       proxy: DIRECT
     override:
       udp: true
-      additional-prefix: 'F |' 
+      additional-prefix: 'F |'           #自己仓库
   Airport7:
-    url: "https://raw.githubusercontent.com/zzzzz311/my-clash-config/refs/heads/main/liqun"
+    url: "https://sunmiao4458.github.io/free-proxy-airport/clash.yaml"
     type: http
     interval: 3600
     path: ./proxy_providers/Airport7.yaml
@@ -140,9 +141,9 @@ proxy-providers:
       proxy: DIRECT
     override:
       udp: true
-      additional-prefix: 'G |'           #自己仓库
+      additional-prefix: 'G |'          
   Airport8:
-    url: "https://sunmiao4458.github.io/free-proxy-airport/clash.yaml"
+    url: "https://gh-proxy.com/raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml"
     type: http
     interval: 3600
     path: ./proxy_providers/Airport8.yaml
@@ -153,20 +154,7 @@ proxy-providers:
       proxy: DIRECT
     override:
       udp: true
-      additional-prefix: 'H |'          
-  Airport9:
-    url: "https://gh-proxy.com/raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml"
-    type: http
-    interval: 3600
-    path: ./proxy_providers/Airport9.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-      proxy: DIRECT
-    override:
-      udp: true
-      additional-prefix: 'I |'  
+      additional-prefix: 'H |'  
 
 
 
